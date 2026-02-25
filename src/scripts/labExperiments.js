@@ -23,6 +23,22 @@ function initPerlinFlow() {
     mouseY = e.clientY - rect.top;
   });
 
+  // Touch support
+  canvas.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+    const touch = e.touches[0];
+    const rect = canvas.getBoundingClientRect();
+    mouseX = touch.clientX - rect.left;
+    mouseY = touch.clientY - rect.top;
+  }, { passive: false });
+
+  canvas.addEventListener('touchstart', (e) => {
+    const touch = e.touches[0];
+    const rect = canvas.getBoundingClientRect();
+    mouseX = touch.clientX - rect.left;
+    mouseY = touch.clientY - rect.top;
+  });
+
   // Simple noise function
   function noise(x, y, t) {
     return Math.sin(x * 0.01 + t) * Math.cos(y * 0.01 + t * 0.7) +
@@ -194,6 +210,46 @@ function initPhysics() {
 
   canvas.addEventListener('mousedown', () => { mouseDown = true; });
   canvas.addEventListener('mouseup', () => { mouseDown = false; });
+
+  // Touch support
+  canvas.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+    const touch = e.touches[0];
+    const rect = canvas.getBoundingClientRect();
+    mouseX = touch.clientX - rect.left;
+    mouseY = touch.clientY - rect.top;
+  }, { passive: false });
+
+  canvas.addEventListener('touchstart', (e) => {
+    mouseDown = true;
+    const touch = e.touches[0];
+    const rect = canvas.getBoundingClientRect();
+    mouseX = touch.clientX - rect.left;
+    mouseY = touch.clientY - rect.top;
+  });
+
+  canvas.addEventListener('touchend', () => { mouseDown = false; });
+
+  // Tap to spawn burst
+  canvas.addEventListener('touchend', (e) => {
+    const touch = e.changedTouches[0];
+    const rect = canvas.getBoundingClientRect();
+    const cx = touch.clientX - rect.left;
+    const cy = touch.clientY - rect.top;
+    for (let i = 0; i < 20; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 2 + Math.random() * 4;
+      particles.push({
+        x: cx, y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        radius: 1.5 + Math.random() * 3,
+        hue: 140 + Math.random() * 80,
+        life: 1,
+        decay: 0.003 + Math.random() * 0.005,
+      });
+    }
+  });
 
   // Click to spawn burst
   canvas.addEventListener('click', (e) => {

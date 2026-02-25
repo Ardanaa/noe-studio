@@ -75,6 +75,34 @@ export function initSketchViewer() {
     mouseY = (e.clientY - rect.top) / rect.height;
   });
 
+  // Touch support for mobile
+  canvas.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+    const touch = e.touches[0];
+    const rect = canvas.getBoundingClientRect();
+    mouseX = (touch.clientX - rect.left) / rect.width;
+    mouseY = (touch.clientY - rect.top) / rect.height;
+  }, { passive: false });
+
+  canvas.addEventListener('touchstart', (e) => {
+    const touch = e.touches[0];
+    const rect = canvas.getBoundingClientRect();
+    mouseX = (touch.clientX - rect.left) / rect.width;
+    mouseY = (touch.clientY - rect.top) / rect.height;
+    state.touchStartX = touch.clientX;
+  });
+
+  // Swipe left/right to navigate sketches
+  const state = { touchStartX: 0 };
+  canvas.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - state.touchStartX;
+    if (Math.abs(dx) > 60) {
+      if (dx < 0) { currentIndex = (currentIndex + 1) % sketches.length; }
+      else { currentIndex = (currentIndex - 1 + sketches.length) % sketches.length; }
+      startSketch();
+    }
+  });
+
   function startSketch() {
     if (animId) cancelAnimationFrame(animId);
     const sketch = sketches[currentIndex];
