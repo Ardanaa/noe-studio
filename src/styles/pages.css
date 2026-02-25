@@ -1,0 +1,215 @@
+/* ============================================
+   About Page
+   ============================================ */
+
+.about-page {
+  padding-top: 120px;
+}
+
+.about-hero {
+  padding-bottom: var(--space-2xl);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--space-2xl);
+}
+
+.about-intro {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--text-secondary);
+  max-width: 640px;
+  padding-left: var(--space-lg);
+  border-left: 2px solid var(--accent);
+  margin-top: var(--space-lg);
+}
+
+.about-philosophy {
+  padding: var(--space-2xl) 0;
+}
+
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+/* Section titles */
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: var(--space-xl);
+  letter-spacing: -0.02em;
+}
+
+/* Philosophy / Approach Cards */
+.phil-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+.phil-card {
+  padding: var(--space-xl) var(--space-lg);
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.phil-card:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-3px);
+}
+
+.phil-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+  opacity: 0.6;
+}
+
+.phil-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+}
+
+.phil-card p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* Skills Section */
+.about-skills {
+  padding: var(--space-2xl) 0;
+}
+
+.skill-matrix {
+  max-width: 600px;
+}
+
+.skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-chips .tag {
+  font-size: 0.75rem;
+  padding: 8px 16px;
+  letter-spacing: 0.06em;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+}
+
+.skill-group h4 {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  margin-bottom: var(--space-md);
+}
+
+/* Scroll sections with dividers */
+.about-page .scroll-section {
+  padding-bottom: var(--space-2xl);
+  margin-bottom: var(--space-xl);
+  border-bottom: 1px solid var(--border);
+}
+
+.about-page .scroll-section:last-child {
+  border-bottom: none;
+  padding-bottom: calc(var(--space-2xl) * 2);
+}
+
+/* Section tags in about */
+.about-page .section-tag {
+  margin-bottom: var(--space-sm);
+}
+
+/* Contact cards */
+.about-page a.phil-card {
+  display: block;
+  color: var(--text);
+}
+
+.about-page a.phil-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 8px 30px rgba(0, 255, 136, 0.06);
+}
+
+.about-page a.phil-card p {
+  font-size: 0.75rem;
+  margin-top: 4px;
+}
+
+.about-experience {
+  padding: var(--space-2xl) 0;
+  padding-bottom: calc(var(--space-2xl) * 2);
+}
+
+/* ============================================
+   Lab Page
+   ============================================ */
+
+.lab-page {
+  padding-top: 120px;
+}
+
+.lab-header {
+  padding-bottom: var(--space-xl);
+}
+
+.lab-intro {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  max-width: 560px;
+  line-height: 1.7;
+}
+
+/* ============================================
+   Projects Page
+   ============================================ */
+
+.projects-page {
+  padding-top: 120px;
+}
+
+.projects-header {
+  padding-bottom: var(--space-lg);
+}
+
+/* ============================================
+   Scroll Sections (used for GSAP animations)
+   ============================================ */
+
+.scroll-section {
+  will-change: transform, opacity;
+}
+
+/* ============================================
+   Responsive Pages
+   ============================================ */
+
+@media (max-width: 768px) {
+  .philosophy-grid,
+  .phil-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  .about-page,
+  .lab-page,
+  .projects-page {
+    padding-top: 80px;
+  }
+
+  .section-title {
+    font-size: 1.3rem;
+  }
+}

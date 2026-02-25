@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LAB // NOE_STUDIO</title>
+    <meta name="description" content="Lab — Interactive experiments with creative coding, generative art, and sound" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/styles/main.css">
+    <link rel="stylesheet" href="/src/styles/components.css">
+    <link rel="stylesheet" href="/src/styles/pages.css">
+  </head>
+  <body data-barba="wrapper">
+    <canvas id="bg-canvas"></canvas>
+    <div class="noise-overlay"></div>
+    <div class="scan-lines"></div>
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+
+    <div class="hud-frame">
+      <div class="hud-line top"></div><div class="hud-line bottom"></div>
+      <div class="hud-line left"></div><div class="hud-line right"></div>
+      <div class="hud-corner tl"></div><div class="hud-corner tr"></div>
+      <div class="hud-corner bl"></div><div class="hud-corner br"></div>
+    </div>
+    <div class="hud-telemetry top-left">
+      <div class="hud-status-row"><span class="hud-dot pulse green"></span><span class="text-green mono">SYS_ONLINE</span></div>
+      <div class="hud-metric"><span>FPS</span><span class="val" id="hud-fps">60.0</span></div>
+      <div class="hud-metric"><span>TIME</span><span class="val" id="hud-time">00:00:00</span></div>
+    </div>
+    <div class="hud-telemetry top-right">
+      <div class="status-badge"><span class="label">THREE.JS</span><span class="state active">ACTIVE</span></div>
+      <div class="status-badge"><span class="label">GSAP</span><span class="state active">ACTIVE</span></div>
+      <div class="status-badge"><span class="label">TONE.JS</span><span class="state waiting" id="tone-status">STANDBY</span></div>
+    </div>
+    <button class="audio-toggle" id="audio-toggle" aria-label="Toggle Audio">
+      <svg class="audio-icon on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      <svg class="audio-icon off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+    </button>
+    <div class="hud-telemetry bottom-right">
+      <div class="mouse-coords mono"><p>X: <span class="val" id="hud-mx">0.00</span></p><p>Y: <span class="val" id="hud-my">0.00</span></p></div>
+    </div>
+
+    <div class="transition-overlay" id="transition-overlay">
+      <div class="shutter-half top"><span class="shutter-label mono">BARBA.JS // TRANSITIONING</span></div>
+      <div class="shutter-half bottom"><span class="shutter-label mono">LOADING_STATE</span></div>
+    </div>
+
+    <main data-barba="container" data-barba-namespace="lab" class="page-container lab-page">
+      <a href="/index.html" class="back-home magnetic" aria-label="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12l9-9 9 9"/><path d="M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10"/></svg>
+        <span class="mono">HOME</span>
+      </a>
+      <section class="lab-header scroll-section">
+        <div class="section-tag mono text-accent">&lt;LAB_EXPERIMENTS /&gt;</div>
+        <h1 class="page-title split-text">THE<br>LAB</h1>
+        <p class="lab-intro">Interactive experiments exploring the intersection of code, motion, and sound. Click any experiment to interact.</p>
+      </section>
+
+      <section class="experiments-grid">
+        <div class="experiment-card glass-panel" id="exp-perlin">
+          <div class="exp-header">
+            <span class="exp-number mono text-accent">EXP_01</span>
+            <span class="exp-status mono">INTERACTIVE</span>
+          </div>
+          <canvas class="exp-canvas" id="perlin-canvas" width="600" height="400"></canvas>
+          <div class="exp-info">
+            <h3>Perlin Flow Field</h3>
+            <p class="mono text-dim">Noise-driven particle system. Move your mouse to influence the flow direction.</p>
+            <div class="exp-tags">
+              <span class="tag">Canvas API</span><span class="tag">Perlin Noise</span><span class="tag">Particles</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="experiment-card glass-panel" id="exp-audio">
+          <div class="exp-header">
+            <span class="exp-number mono text-cyan">EXP_02</span>
+            <span class="exp-status mono">CLICK TO START</span>
+          </div>
+          <canvas class="exp-canvas" id="audio-canvas" width="600" height="400"></canvas>
+          <div class="exp-info">
+            <h3>Audio Reactive</h3>
+            <p class="mono text-dim">Frequency-driven visualization. Enable audio and watch sound shape the visuals.</p>
+            <div class="exp-tags">
+              <span class="tag">Tone.js</span><span class="tag">FFT Analysis</span><span class="tag">Generative</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="experiment-card glass-panel" id="exp-glitch">
+          <div class="exp-header">
+            <span class="exp-number mono text-magenta">EXP_03</span>
+            <span class="exp-status mono">HOVER TO GLITCH</span>
+          </div>
+          <div class="exp-canvas glitch-container" id="glitch-container">
+            <div class="glitch-word" data-text="CREATIVE">CREATIVE</div>
+            <div class="glitch-word" data-text="CODING">CODING</div>
+            <div class="glitch-word" data-text="STUDIO">STUDIO</div>
+          </div>
+          <div class="exp-info">
+            <h3>Glitch Typography</h3>
+            <p class="mono text-dim">Real-time text distortion using CSS transforms and clip-path. Hover over the text.</p>
+            <div class="exp-tags">
+              <span class="tag">CSS Glitch</span><span class="tag">Typography</span><span class="tag">Animation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="experiment-card glass-panel" id="exp-physics">
+          <div class="exp-header">
+            <span class="exp-number mono text-accent">EXP_04</span>
+            <span class="exp-status mono">INTERACTIVE</span>
+          </div>
+          <canvas class="exp-canvas" id="physics-canvas" width="600" height="400"></canvas>
+          <div class="exp-info">
+            <h3>Physics Particles</h3>
+            <p class="mono text-dim">Gravity-driven particles with mouse repulsion. Click to spawn bursts of particles.</p>
+            <div class="exp-tags">
+              <span class="tag">Physics</span><span class="tag">Canvas</span><span class="tag">Mouse Interaction</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/scripts/main.js"></script>
+  </body>
+</html>

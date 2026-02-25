@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SKETCHES // NOE_STUDIO</title>
+    <meta name="description" content="Sketches — Code sketches, visual experiments, and creative coding outputs" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/styles/main.css">
+    <link rel="stylesheet" href="/src/styles/components.css">
+    <link rel="stylesheet" href="/src/styles/pages.css">
+  </head>
+  <body data-barba="wrapper">
+    <canvas id="bg-canvas"></canvas>
+    <div class="noise-overlay"></div>
+    <div class="scan-lines"></div>
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+
+    <div class="hud-frame">
+      <div class="hud-line top"></div><div class="hud-line bottom"></div>
+      <div class="hud-line left"></div><div class="hud-line right"></div>
+      <div class="hud-corner tl"></div><div class="hud-corner tr"></div>
+      <div class="hud-corner bl"></div><div class="hud-corner br"></div>
+    </div>
+    <div class="hud-telemetry top-left">
+      <div class="hud-status-row"><span class="hud-dot pulse green"></span><span class="text-green mono">SYS_ONLINE</span></div>
+      <div class="hud-metric"><span>FPS</span><span class="val" id="hud-fps">60.0</span></div>
+      <div class="hud-metric"><span>TIME</span><span class="val" id="hud-time">00:00:00</span></div>
+    </div>
+    <div class="hud-telemetry top-right">
+      <div class="status-badge"><span class="label">THREE.JS</span><span class="state active">ACTIVE</span></div>
+      <div class="status-badge"><span class="label">GSAP</span><span class="state active">ACTIVE</span></div>
+      <div class="status-badge"><span class="label">TONE.JS</span><span class="state waiting" id="tone-status">STANDBY</span></div>
+    </div>
+    <button class="audio-toggle" id="audio-toggle" aria-label="Toggle Audio">
+      <svg class="audio-icon on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      <svg class="audio-icon off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+    </button>
+    <div class="hud-telemetry bottom-right">
+      <div class="mouse-coords mono"><p>X: <span class="val" id="hud-mx">0.00</span></p><p>Y: <span class="val" id="hud-my">0.00</span></p></div>
+    </div>
+
+    <div class="transition-overlay" id="transition-overlay">
+      <div class="shutter-half top"><span class="shutter-label mono">BARBA.JS // TRANSITIONING</span></div>
+      <div class="shutter-half bottom"><span class="shutter-label mono">LOADING_STATE</span></div>
+    </div>
+
+    <main data-barba="container" data-barba-namespace="projects" class="page-container projects-page">
+      <a href="/index.html" class="back-home magnetic" aria-label="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12l9-9 9 9"/><path d="M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10"/></svg>
+        <span class="mono">HOME</span>
+      </a>
+      <section class="projects-header scroll-section">
+        <div class="section-tag mono text-accent">&lt;SKETCHES /&gt;</div>
+        <h1 class="page-title split-text">SKE<br>TCHES</h1>
+      </section>
+
+      <section class="projects-grid">
+        <article class="project-card glass-panel sketch-card" data-sketch="0">
+          <div class="project-visual">
+            <div class="project-placeholder">
+              <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="0.5">
+                <polygon points="60,10 110,70 10,70" stroke="var(--accent)"/>
+                <circle cx="60" cy="45" r="20" stroke="var(--cyan)"/>
+              </svg>
+            </div>
+            <div class="sketch-play-hint mono">▶ VIEW SKETCH</div>
+          </div>
+          <div class="project-info">
+            <span class="project-cat mono text-accent">GENERATIVE</span>
+            <h3>Spiral Galaxy</h3>
+            <p>Rotating particle spiral with noise-driven arm structure.</p>
+            <div class="project-tech"><span class="tag">Canvas</span><span class="tag">Noise</span></div>
+          </div>
+        </article>
+
+        <article class="project-card glass-panel sketch-card" data-sketch="1">
+          <div class="project-visual">
+            <div class="project-placeholder">
+              <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="0.5">
+                <path d="M10,40 Q30,10 50,40 T90,40" stroke="var(--cyan)"/>
+                <path d="M10,45 Q30,15 50,45 T90,45" stroke="var(--magenta)" opacity="0.6"/>
+              </svg>
+            </div>
+            <div class="sketch-play-hint mono">▶ VIEW SKETCH</div>
+          </div>
+          <div class="project-info">
+            <span class="project-cat mono text-cyan">WAVE</span>
+            <h3>Sine Ribbons</h3>
+            <p>Layered sine waves with shifting hues and mouse distortion.</p>
+            <div class="project-tech"><span class="tag">Canvas</span><span class="tag">Math</span></div>
+          </div>
+        </article>
+
+        <article class="project-card glass-panel sketch-card" data-sketch="2">
+          <div class="project-visual">
+            <div class="project-placeholder">
+              <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="0.5">
+                <rect x="25" y="15" width="30" height="50" rx="2" stroke="var(--accent)" opacity="0.5"/>
+                <rect x="45" y="25" width="30" height="30" rx="2" stroke="var(--magenta)" opacity="0.5"/>
+                <rect x="65" y="10" width="25" height="55" rx="2" stroke="var(--cyan)" opacity="0.5"/>
+              </svg>
+            </div>
+            <div class="sketch-play-hint mono">▶ VIEW SKETCH</div>
+          </div>
+          <div class="project-info">
+            <span class="project-cat mono text-magenta">GEOMETRIC</span>
+            <h3>Mondrian Grid</h3>
+            <p>Generative composition with randomized color blocks.</p>
+            <div class="project-tech"><span class="tag">Canvas</span><span class="tag">Generative</span></div>
+          </div>
+        </article>
+
+        <article class="project-card glass-panel sketch-card" data-sketch="3">
+          <div class="project-visual">
+            <div class="project-placeholder">
+              <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="0.5">
+                <circle cx="40" cy="40" r="15" stroke="var(--accent)"/>
+                <circle cx="70" cy="35" r="10" stroke="var(--cyan)"/>
+                <circle cx="55" cy="55" r="8" stroke="var(--magenta)"/>
+              </svg>
+            </div>
+            <div class="sketch-play-hint mono">▶ VIEW SKETCH</div>
+          </div>
+          <div class="project-info">
+            <span class="project-cat mono text-accent">MOTION</span>
+            <h3>Orbital Dance</h3>
+            <p>Particles orbiting in concentric rings with trail effects.</p>
+            <div class="project-tech"><span class="tag">Canvas</span><span class="tag">Animation</span></div>
+          </div>
+        </article>
+
+        <article class="project-card glass-panel sketch-card" data-sketch="4">
+          <div class="project-visual">
+            <div class="project-placeholder">
+              <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="0.5">
+                <path d="M20,70 L40,20 L60,50 L80,15 L100,60" stroke="var(--accent)"/>
+                <circle cx="40" cy="20" r="3" fill="var(--cyan)"/>
+                <circle cx="80" cy="15" r="3" fill="var(--magenta)"/>
+              </svg>
+            </div>
+            <div class="sketch-play-hint mono">▶ VIEW SKETCH</div>
+          </div>
+          <div class="project-info">
+            <span class="project-cat mono text-magenta">NOISE</span>
+            <h3>Terrain Lines</h3>
+            <p>Noise-generated topographic contour lines.</p>
+            <div class="project-tech"><span class="tag">Canvas</span><span class="tag">Perlin</span></div>
+          </div>
+        </article>
+
+        <article class="project-card glass-panel sketch-card" data-sketch="5">
+          <div class="project-visual">
+            <div class="project-placeholder">
+              <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="0.5">
+                <ellipse cx="60" cy="40" rx="45" ry="25" stroke="var(--accent)" opacity="0.5"/>
+                <ellipse cx="60" cy="40" rx="30" ry="15" stroke="var(--cyan)"/>
+                <circle cx="60" cy="40" r="5" fill="var(--magenta)"/>
+              </svg>
+            </div>
+            <div class="sketch-play-hint mono">▶ VIEW SKETCH</div>
+          </div>
+          <div class="project-info">
+            <span class="project-cat mono text-cyan">FIELD</span>
+            <h3>Magnetic Field</h3>
+            <p>Particles following magnetic field lines with mouse-driven poles.</p>
+            <div class="project-tech"><span class="tag">Canvas</span><span class="tag">Physics</span></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Sketch Modal Viewer -->
+      <div class="sketch-modal" id="sketch-modal">
+        <div class="sketch-modal-backdrop"></div>
+        <div class="sketch-modal-content">
+          <div class="sketch-modal-header">
+            <div class="sketch-modal-info">
+              <span class="sketch-modal-number mono text-accent" id="sketch-num">01 / 06</span>
+              <h2 class="sketch-modal-title" id="sketch-title">Sketch</h2>
+            </div>
+            <button class="sketch-modal-close" id="sketch-close" aria-label="Close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <canvas class="sketch-modal-canvas" id="sketch-canvas"></canvas>
+          <div class="sketch-modal-nav">
+            <button class="sketch-nav-btn" id="sketch-prev">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 18l-6-6 6-6"/></svg>
+              <span class="mono">PREV</span>
+            </button>
+            <span class="sketch-modal-hint mono text-dim">MOVE MOUSE TO INTERACT</span>
+            <button class="sketch-nav-btn" id="sketch-next">
+              <span class="mono">NEXT</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="/src/scripts/main.js"></script>
+  </body>
+</html>

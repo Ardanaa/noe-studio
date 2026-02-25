@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ABOUT // NOE_STUDIO</title>
+    <meta name="description" content="Muhammad Ardana — Front End Developer with 2+ years of experience in Vue.js, React.js, and Tailwind CSS" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/styles/main.css">
+    <link rel="stylesheet" href="/src/styles/components.css">
+    <link rel="stylesheet" href="/src/styles/pages.css">
+  </head>
+  <body data-barba="wrapper">
+    <canvas id="bg-canvas"></canvas>
+    <div class="noise-overlay"></div>
+    <div class="scan-lines"></div>
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+
+    <div class="hud-frame">
+      <div class="hud-line top"></div><div class="hud-line bottom"></div>
+      <div class="hud-line left"></div><div class="hud-line right"></div>
+      <div class="hud-corner tl"></div><div class="hud-corner tr"></div>
+      <div class="hud-corner bl"></div><div class="hud-corner br"></div>
+    </div>
+    <div class="hud-telemetry top-left">
+      <div class="hud-status-row"><span class="hud-dot pulse green"></span><span class="text-green mono">SYS_ONLINE</span></div>
+      <div class="hud-metric"><span>FPS</span><span class="val" id="hud-fps">60.0</span></div>
+      <div class="hud-metric"><span>TIME</span><span class="val" id="hud-time">00:00:00</span></div>
+    </div>
+    <div class="hud-telemetry top-right">
+      <div class="status-badge"><span class="label">THREE.JS</span><span class="state active">ACTIVE</span></div>
+      <div class="status-badge"><span class="label">GSAP</span><span class="state active">ACTIVE</span></div>
+      <div class="status-badge"><span class="label">TONE.JS</span><span class="state waiting" id="tone-status">STANDBY</span></div>
+    </div>
+    <button class="audio-toggle" id="audio-toggle" aria-label="Toggle Audio">
+      <svg class="audio-icon on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      <svg class="audio-icon off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+    </button>
+    <div class="hud-telemetry bottom-right">
+      <div class="mouse-coords mono"><p>X: <span class="val" id="hud-mx">0.00</span></p><p>Y: <span class="val" id="hud-my">0.00</span></p></div>
+    </div>
+
+    <div class="transition-overlay" id="transition-overlay">
+      <div class="shutter-half top"><span class="shutter-label mono">BARBA.JS // TRANSITIONING</span></div>
+      <div class="shutter-half bottom"><span class="shutter-label mono">LOADING_STATE</span></div>
+    </div>
+
+    <!-- Back to Home -->
+    <main data-barba="container" data-barba-namespace="about" class="page-container about-page">
+      <a href="/index.html" class="back-home magnetic" aria-label="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12l9-9 9 9"/><path d="M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10"/></svg>
+        <span class="mono">HOME</span>
+      </a>
+
+      <!-- Hero -->
+      <section class="about-hero scroll-section">
+        <div class="section-tag mono text-accent">&lt;ABOUT /&gt;</div>
+        <h1 class="page-title split-text">MUHAMMAD<br>ARDANA</h1>
+        <p class="about-intro">Front End Developer with over <span class="text-accent">2 years of experience</span> specializing in responsive web development using Vue.js, React.js, and Tailwind CSS. Based in <span class="text-cyan">Bekasi, Indonesia</span>.</p>
+      </section>
+
+      <!-- Philosophy / Approach -->
+      <section class="scroll-section">
+        <div class="section-tag mono text-cyan">&lt;APPROACH /&gt;</div>
+        <h2 class="section-title">How I Work</h2>
+        <div class="phil-cards">
+          <div class="phil-card glass-panel">
+            <h3 class="text-accent">Component-Driven</h3>
+            <p>Building reusable, well-structured components using Vue.js and React.js. Clean architecture for scalable applications.</p>
+          </div>
+          <div class="phil-card glass-panel">
+            <h3 class="text-cyan">Pixel Perfect</h3>
+            <p>Translating Figma designs into responsive, performant interfaces. Tailwind CSS and custom design systems for consistency.</p>
+          </div>
+          <div class="phil-card glass-panel">
+            <h3 class="text-magenta">Quality First</h3>
+            <p>Unit testing with Jest and Vue Test Utils. Linting, code reviews, and Storybook for maintaining design standards.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills as Chips -->
+      <section class="scroll-section">
+        <div class="section-tag mono text-accent">&lt;SKILLS /&gt;</div>
+        <h2 class="section-title">Tech Stack</h2>
+        <div class="skill-chips">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Vue.js</span>
+          <span class="tag">Nuxt</span>
+          <span class="tag">React.js</span>
+          <span class="tag">Tailwind CSS</span>
+          <span class="tag">Bootstrap</span>
+          <span class="tag">GSAP</span>
+          <span class="tag">Three.js</span>
+          <span class="tag">Storybook.js</span>
+          <span class="tag">Jest</span>
+          <span class="tag">Vue Test Utils</span>
+          <span class="tag">Git</span>
+          <span class="tag">REST API</span>
+          <span class="tag">Responsive Web</span>
+          <span class="tag">SEO</span>
+          <span class="tag">Figma</span>
+          <span class="tag">Barba.js</span>
+          <span class="tag">Tone.js</span>
+        </div>
+      </section>
+
+      <!-- Experience Timeline -->
+      <section class="scroll-section">
+        <div class="section-tag mono text-magenta">&lt;EXPERIENCE /&gt;</div>
+        <h2 class="section-title">Career Timeline</h2>
+        <div class="timeline">
+          <div class="timeline-item glass-panel">
+            <div class="timeline-dot"></div>
+            <span class="timeline-date mono text-accent">08/2025 — 02/2026</span>
+            <h3>Front End Engineer — Nodewave</h3>
+            <p>Build interactive web pages with component-based architecture. Collaborate with designers and backend engineers. Handle state management, API integration, and SEO optimization. Maintain code quality through testing and agile workflows.</p>
+          </div>
+          <div class="timeline-item glass-panel">
+            <div class="timeline-dot"></div>
+            <span class="timeline-date mono text-cyan">10/2024 — 04/2025</span>
+            <h3>Front End Developer — Kompas.id</h3>
+            <p>Implemented linters for code consistency. Updated homepage components per latest UI/UX designs. Integrated external components into the main application. Performed critical bug fixes and redeveloped landing pages for microsites.</p>
+          </div>
+          <div class="timeline-item glass-panel">
+            <div class="timeline-dot"></div>
+            <span class="timeline-date mono text-accent">05/2023 — 09/2024</span>
+            <h3>Front End Developer (Freelance) — Kompas.id</h3>
+            <p>Maintained and improved Kompas.id's main website. Developed key features: News Audio, Pemilu 2024 landing page, and CMS for live reports. Integrated data layer tracking for user behavior analysis.</p>
+          </div>
+          <div class="timeline-item glass-panel">
+            <div class="timeline-dot"></div>
+            <span class="timeline-date mono text-cyan">09/2022 — 04/2023</span>
+            <h3>Front End Developer (Intern) — Kompas.id</h3>
+            <p>Supported front-end team in maintaining and debugging the website. Wrote and updated unit tests using Vue Test Utils. Revamped and maintained Storybook.js components library.</p>
+          </div>
+          <div class="timeline-item glass-panel">
+            <div class="timeline-dot"></div>
+            <span class="timeline-date mono text-magenta">03/2022 — 04/2022</span>
+            <h3>Front End Developer — Naluri</h3>
+            <p>Created a fully responsive website based on Figma designs using HTML, CSS, Bootstrap, and JavaScript. Deployed the final website on GitHub Pages.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section class="scroll-section">
+        <div class="section-tag mono text-cyan">&lt;EDUCATION /&gt;</div>
+        <h2 class="section-title">Education</h2>
+        <div class="timeline">
+          <div class="timeline-item glass-panel">
+            <div class="timeline-dot"></div>
+            <span class="timeline-date mono text-accent">09/2019 — 12/2025</span>
+            <h3>Engineering Informatics — Universitas Singaperbangsa Karawang</h3>
+            <p>Bachelor's degree in Informatics Engineering.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="scroll-section">
+        <div class="section-tag mono text-accent">&lt;CONTACT /&gt;</div>
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="phil-cards">
+          <a href="mailto:ardana733@gmail.com" class="phil-card glass-panel magnetic">
+            <h3 class="text-accent">Email</h3>
+            <p class="mono">ardana733@gmail.com</p>
+          </a>
+          <a href="https://ardana.site" target="_blank" class="phil-card glass-panel magnetic">
+            <h3 class="text-cyan">Website</h3>
+            <p class="mono">ardana.site</p>
+          </a>
+          <a href="https://www.linkedin.com/in/muhammad-ardana-1b8472137/" target="_blank" class="phil-card glass-panel magnetic">
+            <h3 class="text-magenta">LinkedIn</h3>
+            <p class="mono">muhammad-ardana</p>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/scripts/main.js"></script>
+  </body>
+</html>

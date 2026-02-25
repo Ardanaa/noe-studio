@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NOE_STUDIO // Creative Coder</title>
+    <meta name="description" content="NOE STUDIO — Creative coding portfolio with interactive web experiences" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/styles/main.css">
+    <link rel="stylesheet" href="/src/styles/components.css">
+    <link rel="stylesheet" href="/src/styles/pages.css">
+  </head>
+  <body data-barba="wrapper">
+    <canvas id="bg-canvas"></canvas>
+    <div class="noise-overlay"></div>
+    <div class="scan-lines"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+
+    <!-- HUD Frame -->
+    <div class="hud-frame">
+      <div class="hud-line top"></div>
+      <div class="hud-line bottom"></div>
+      <div class="hud-line left"></div>
+      <div class="hud-line right"></div>
+      <div class="hud-corner tl"></div>
+      <div class="hud-corner tr"></div>
+      <div class="hud-corner bl"></div>
+      <div class="hud-corner br"></div>
+    </div>
+
+    <!-- HUD: Top Left Telemetry -->
+    <div class="hud-telemetry top-left">
+      <div class="hud-status-row">
+        <span class="hud-dot pulse green"></span>
+        <span class="text-green mono">SYS_ONLINE</span>
+      </div>
+      <div class="hud-metric"><span>FPS</span><span class="val" id="hud-fps">60.0</span></div>
+      <div class="hud-metric"><span>TIME</span><span class="val" id="hud-time">00:00:00</span></div>
+    </div>
+
+    <!-- HUD: Top Right -->
+    <div class="hud-telemetry top-right">
+      <div class="status-badge"><span class="label">THREE.JS</span><span class="state active">ACTIVE</span></div>
+      <div class="status-badge"><span class="label">GSAP</span><span class="state active">ACTIVE</span></div>
+      <div class="status-badge"><span class="label">TONE.JS</span><span class="state waiting" id="tone-status">STANDBY</span></div>
+    </div>
+
+    <!-- Audio Toggle -->
+    <button class="audio-toggle" id="audio-toggle" aria-label="Toggle Audio">
+      <svg class="audio-icon on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+      </svg>
+      <svg class="audio-icon off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+      </svg>
+    </button>
+
+    <!-- HUD: Bottom Right Mouse -->
+    <div class="hud-telemetry bottom-right">
+      <div class="mouse-coords mono">
+        <p>X: <span class="val" id="hud-mx">0.00</span></p>
+        <p>Y: <span class="val" id="hud-my">0.00</span></p>
+      </div>
+    </div>
+
+    <!-- Barba Transition Overlay -->
+    <div class="transition-overlay" id="transition-overlay">
+      <div class="shutter-half top"><span class="shutter-label mono">BARBA.JS // TRANSITIONING</span></div>
+      <div class="shutter-half bottom"><span class="shutter-label mono">LOADING_STATE</span></div>
+    </div>
+
+    <!-- Main Content -->
+    <main data-barba="container" data-barba-namespace="home" class="page-container">
+      <section class="hero">
+        <div class="hero-content">
+          <div class="hero-tag mono text-accent">&lt;New_Order_of_Experience /&gt;</div>
+          <h1 class="hero-title glitch-text" data-text="NOE STUDIO">
+            <span class="line line-1">
+              <span class="word" data-letter="N">N</span><span class="word" data-letter="O">O</span><span class="word" data-letter="E">E</span>
+            </span>
+            <span class="line line-2">
+              <span class="word" data-letter="S">S</span><span class="word" data-letter="T">T</span><span class="word" data-letter="U">U</span><span class="word" data-letter="D">D</span><span class="word" data-letter="I">I</span><span class="word" data-letter="O">O</span>
+            </span>
+          </h1>
+          <p class="hero-sub">Building immersive digital experiences through<br><span class="text-accent">code</span>, <span class="text-cyan">motion</span>, and <span class="text-magenta">sound</span></p>
+
+        </div>
+
+        <!-- Floating Particles SVG -->
+        <svg class="hero-svg-decoration" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <circle class="svg-orbit" cx="100" cy="100" r="80" fill="none" stroke="rgba(0,255,136,0.15)" stroke-width="0.5"/>
+          <circle class="svg-orbit" cx="100" cy="100" r="60" fill="none" stroke="rgba(0,255,136,0.1)" stroke-width="0.5"/>
+          <circle class="svg-dot" cx="180" cy="100" r="3" fill="#00ff88"/>
+          <circle class="svg-dot" cx="100" cy="40" r="2" fill="#00d4ff"/>
+          <circle class="svg-dot" cx="40" cy="130" r="2.5" fill="#ff00aa"/>
+        </svg>
+      </section>
+
+      <!-- Navigation Nodes -->
+      <nav class="nav-nodes">
+        <a href="/about.html" class="nav-node magnetic" data-label="ABOUT">
+          <div class="node-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg>
+          </div>
+          <span class="node-text mono">ABOUT_ME</span>
+          <div class="node-line"></div>
+        </a>
+        <a href="/lab.html" class="nav-node magnetic" data-label="LAB">
+          <div class="node-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3h6v4l4 8H5l4-8V3z"/><path d="M5 15h14v2a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-2z"/></svg>
+          </div>
+          <span class="node-text mono">LAB_EXP</span>
+          <div class="node-line"></div>
+        </a>
+        <a href="/projects.html" class="nav-node magnetic" data-label="SKETCHES">
+          <div class="node-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </div>
+          <span class="node-text mono">SKETCHES</span>
+          <div class="node-line"></div>
+        </a>
+      </nav>
+
+      <!-- Tech Stack Ticker -->
+      <div class="ticker-bar">
+        <div class="ticker-track">
+          <span>VUE.JS</span><span class="ticker-sep">◆</span>
+          <span>REACT.JS</span><span class="ticker-sep">◆</span>
+          <span>TAILWIND CSS</span><span class="ticker-sep">◆</span>
+          <span>NUXT</span><span class="ticker-sep">◆</span>
+          <span>THREE.JS</span><span class="ticker-sep">◆</span>
+          <span>GSAP</span><span class="ticker-sep">◆</span>
+          <span>STORYBOOK</span><span class="ticker-sep">◆</span>
+          <span>JEST</span><span class="ticker-sep">◆</span>
+          <span>VUE.JS</span><span class="ticker-sep">◆</span>
+          <span>REACT.JS</span><span class="ticker-sep">◆</span>
+          <span>TAILWIND CSS</span><span class="ticker-sep">◆</span>
+          <span>NUXT</span><span class="ticker-sep">◆</span>
+          <span>THREE.JS</span><span class="ticker-sep">◆</span>
+          <span>GSAP</span><span class="ticker-sep">◆</span>
+          <span>STORYBOOK</span><span class="ticker-sep">◆</span>
+          <span>JEST</span><span class="ticker-sep">◆</span>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="/src/scripts/main.js"></script>
+  </body>
+</html>
